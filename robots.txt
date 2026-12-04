@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /redeem
+
+Sitemap: https://cleanandgreenseattle.com/sitemap.xml
