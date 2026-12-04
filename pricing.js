@@ -27,7 +27,9 @@
   var VISIT_MINIMUM = 200;     // applies to every order, all services
   var DRYER_STANDALONE = 179;
   var DRYER_WITH_DUCTS = 129;   // = $50 off
-  var BUNDLE_PERCENT = 0.15;    // carpet + air duct bundle
+  var BUNDLE_FLAT = 100;        // carpet + air duct bundle: $100 off
+  var BUNDLE_CARPET_MIN = 200;  // ...when carpet cleaning is $200 or more
+  var PACKAGE_PRICE = 249;      // 3 rooms + 1 hallway package
   var DRYER_BUNDLE_SAVINGS = DRYER_STANDALONE - DRYER_WITH_DUCTS;
   // -------------------------------------------------
 
@@ -36,6 +38,7 @@
   var fmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
   function money(n) { return fmt.format(n); }
   function $(id) { return document.getElementById(id); }
+  function priceOf(key) { for (var i = 0; i < CARPET.length; i++) if (CARPET[i][0] === key) return CARPET[i][2]; return 0; }
 
   // ---------- Build the form ----------
   function stepperRow(r) {
@@ -155,17 +158,19 @@
       }
     }
 
-    // Only ONE bundle applies at a time: whichever saves more.
+    // ONE discount per visit: whichever saves the customer more.
+    //  - Carpet + air duct bundle: flat $100 off, needs $200+ of carpet cleaning.
+    //  - Dryer vent bundle: dryer vent $129 instead of $179 with air ducts.
+    //  - 3 rooms + hallway package: $249 (3 rooms + 1 hallway at standard price minus the package price).
     var hasDuct = ductPrice > 0;
-    // For the carpet + duct bundle, the carpet portion counts at least $200 (same as before),
-    // so adding one small room can't make the order cheaper than ducts alone.
-    var bundleCarpetAdj = (hasDuct && carpetSelected) ? Math.max(0, VISIT_MINIMUM - carpetSubtotal) : 0;
-    var carpetBase = carpetSelected ? carpetSubtotal + bundleCarpetAdj : 0;
-    var discCarpetDuct = (hasDuct && carpetSelected) ? Math.round(BUNDLE_PERCENT * (carpetBase + ductPrice) * 100) / 100 : 0;
+    var discCarpetDuct = (hasDuct && carpetSubtotal >= BUNDLE_CARPET_MIN) ? BUNDLE_FLAT : 0;
     var discDryer = (hasDuct && state.dryer) ? DRYER_BUNDLE_SAVINGS : 0;
-    var bundleType = 'none';
-    if (discCarpetDuct > 0 && discCarpetDuct >= discDryer) bundleType = 'carpet';
-    else if (discDryer > 0) bundleType = 'dryer';
+    var discPackage = ((state.counts.room || 0) >= 3 && (state.counts.hall || 0) >= 1)
+      ? Math.max(0, 3 * priceOf('room') + priceOf('hall') - PACKAGE_PRICE) : 0;
+    var bundleType = 'none', best = 0;
+    if (discCarpetDuct > best) { bundleType = 'carpet'; best = discCarpetDuct; }
+    if (discDryer > best) { bundleType = 'dryer'; best = discDryer; }
+    if (discPackage > best) { bundleType = 'package'; best = discPackage; }
 
     var dryerPrice = state.dryer ? (bundleType === 'dryer' ? DRYER_WITH_DUCTS : DRYER_STANDALONE) : 0;
     if (state.dryer) {
@@ -173,19 +178,15 @@
       lines.push([lab, money(dryerPrice)]);
       summary.push(lab + ': ' + money(dryerPrice));
     }
-    var bundleDiscount = bundleType === 'carpet' ? discCarpetDuct : 0;
-    var carpetAdj = bundleType === 'carpet' ? bundleCarpetAdj : 0;
-    if (carpetAdj > 0) {
-      lines.push(['Carpet minimum for bundle ($200)', money(carpetAdj)]);
-      summary.push('Carpet minimum for bundle ($200): ' + money(carpetAdj));
-    }
+    var bundleDiscount = (bundleType === 'carpet' || bundleType === 'package') ? best : 0;
     if (bundleDiscount > 0) {
-      lines.push(['Bundle discount (15% carpet + duct)', '−' + money(bundleDiscount)]);
-      summary.push('Bundle discount (15% carpet + duct): -' + money(bundleDiscount));
+      var dl = bundleType === 'carpet' ? 'Carpet + air duct bundle ($100 off)' : '3 rooms + hallway package ($249)';
+      lines.push([dl, '−' + money(bundleDiscount)]);
+      summary.push(dl + ': -' + money(bundleDiscount));
     }
 
     // $200 minimum per visit, across all services. Skipped when the only selection is a custom duct quote.
-    var pricedTotal = subtotal + carpetAdj + ductPrice + dryerPrice - bundleDiscount;
+    var pricedTotal = subtotal + ductPrice + dryerPrice - bundleDiscount;
     var minAdj = pricedTotal > 0 ? Math.max(0, VISIT_MINIMUM - pricedTotal) : 0;
     if (minAdj > 0) {
       lines.push(['Minimum visit adjustment ($200 minimum)', money(minAdj)]);
@@ -196,9 +197,11 @@
     var status = [];
     if (minAdj > 0) status.push('The $200 visit minimum is included in the estimated total.');
     if (state.duct === 'custom') status.push('The custom air duct quote is not included in the estimate. Bundle savings are confirmed with your quote.');
-    if (bundleType === 'carpet') status.push('Your 15% carpet + duct bundle discount is applied.');
+    if (bundleType === 'carpet') status.push('Your $100 carpet + air duct bundle savings is applied.');
     if (bundleType === 'dryer') status.push('Your $50 dryer vent bundle savings is applied.');
-    if (bundleType !== 'none') status.push('Only one bundle applies at a time, so you get the bigger savings.');
+    if (bundleType === 'package') status.push('Your 3 rooms + hallway package price is applied. Extra rooms and areas are at standard prices.');
+    if (hasDuct && carpetSubtotal > 0 && carpetSubtotal < BUNDLE_CARPET_MIN) status.push('Add $200 or more of carpet cleaning to unlock $100 off with air duct cleaning.');
+    if (bundleType !== 'none') status.push('One discount applies per visit, so you get the bigger savings.');
     var statusText = status.join(' ');
 
     // Render
