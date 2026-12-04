@@ -407,6 +407,8 @@ h1,h2,h3,p{margin:0}
 .area-group .areas-list{justify-content:flex-start;margin-top:16px}
 .area-group .areas-list li{padding:8px 16px;font-size:15px}
 .cta-wrap-dark{padding-top:72px}
+.travel-note{background:#fff;border:2px dashed var(--rust);border-radius:14px;padding:14px 18px;font-size:16px !important;line-height:1.55}
+.area-groups + .travel-note{margin-top:32px}
 .areas-lede a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
 .slide-body .btn-row{margin-top:8px}
 .slide-body .btn-row .btn{margin:0}
