@@ -33,3 +33,6 @@ The Google rating (5.0 / 170 reviews) is typed into the pages. Search for `class
 ## Notes
 - Animations respect `prefers-reduced-motion`; the carousel starts paused for those users.
 - The truck scene and clouds are decorative (`aria-hidden`).
+
+## Commercial
+`commercial-carpet-cleaning.html` + `commercial.js` hold all commercial rates. Keep them out of `pricing.js`, which is residential only.
