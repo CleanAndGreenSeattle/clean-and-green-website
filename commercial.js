@@ -3,7 +3,7 @@
   'use strict';
   var TIERS = [[2500, 0.33], [2500, 0.31], [2500, 0.29], [Infinity, 0.26]]; // [sq ft in tier, $ per sq ft]
   var STAIRCASE = 110;
-  var MINIMUM = 200;
+  var MINIMUM = 350;
   var sqft = document.getElementById('com-sqft');
   var stairs = document.getElementById('com-stairs');
   var out = document.getElementById('com-total');
