@@ -1,3 +1,7 @@
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/anton.woff2) format('woff2')}
+@font-face{font-family:'Russo One';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/russo-one.woff2) format('woff2')}
+@font-face{font-family:'Kaushan Script';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/kaushan-script.woff2) format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url(/fonts/dm-sans.woff2) format('woff2')}
 /* Clean & Green — shared styles for index.html, pricing.html, meet-your-technician.html
    Home uses body.theme-home (light, Anton). Pricing and Story use body.theme-dark (dark, Russo One). */
 
@@ -432,3 +436,10 @@ h1,h2,h3,p{margin:0}
   .call-bar a+a{border-left:1px solid #35503b}
   .call-bar .call-bar-book{background:var(--peach);color:var(--forest)}
 }
+
+/* ---------- Google rating badge ---------- */
+.rating{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:22px;font-weight:700;font-size:16px;line-height:1.4;text-decoration:none;color:var(--forest)}
+.rating b{color:#B9770E;letter-spacing:2px;font-size:18px}
+.rating span{text-decoration:underline;text-underline-offset:3px}
+.theme-dark .rating{color:#fff}
+.theme-dark .rating b{color:#F2C14E}

@@ -5,16 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Build a Clean & Green estimate for carpet, upholstery, area rug, air duct and dryer vent cleaning. Taxes and fees are included.">
 <title>Pricing & Estimate Calculator | Clean & Green</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Kaushan+Script&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://cleanandgreenseattle.com/pricing">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clean &amp; Green">
+<meta property="og:title" content="Pricing &amp; Estimate Calculator | Clean &amp; Green">
+<meta property="og:description" content="Build a Clean &amp; Green estimate for carpet, upholstery, area rug, air duct and dryer vent cleaning. Taxes and fees are included.">
+<meta property="og:url" content="https://cleanandgreenseattle.com/pricing">
+<meta property="og:image" content="https://cleanandgreenseattle.com/remy-truck.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/russo-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#14271B">
-<link rel="stylesheet" href="styles.css?v=20261204b">
-<link rel="stylesheet" href="holiday.css?v=20261204b">
-<script src="holiday.js?v=20261204b" defer></script>
+<link rel="stylesheet" href="styles.css?v=20261222a">
+<link rel="stylesheet" href="holiday.css?v=20261222a">
+<script src="holiday.js?v=20261222a" defer></script>
 </head>
 <body class="theme-dark">
 <a class="skip" href="#main">Skip to content</a>
@@ -23,19 +30,19 @@
 
 <div class="header-bar">
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Clean and Green home">
+    <a class="brand" href="/" aria-label="Clean and Green home">
       <span class="brand-text">
         <span class="brand-name">CLEAN &amp; GREEN</span>
         <span class="brand-sub">Carpet &amp; Home Services</span>
       </span>
     </a>
     <nav class="nav" aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="index.html#services">Services</a>
-      <a href="pricing.html" aria-current="page">Pricing</a>
+      <a href="/">Home</a>
+      <a href="/#services">Services</a>
+      <a href="/pricing" aria-current="page">Pricing</a>
       <a href="/service-area">Areas</a>
       <a href="/faq">FAQ</a>
-      <a href="meet-your-technician.html">Our Story</a>
+      <a href="/meet-your-technician">Our Story</a>
       <a class="btn btn-peach-light" href="https://clienthub.getjobber.com/hubs/13ff48fd-410c-46f8-a10c-d7cc06eb8e5e/public/requests/5079977/new">Book now ↗</a>
     </nav>
   </header>
@@ -87,10 +94,10 @@
           </div>
 
           <div class="calc-card">
-            <div class="calc-head"><span>05</span><div><h3>Dryer vent cleaning</h3><p>Add dryer vent cleaning for $179, or $129 with air duct cleaning. Bundles can't be combined.</p></div></div>
+            <div class="calc-head"><span>05</span><div><h3>Dryer vent cleaning</h3><p>$179 with carpet, upholstery or rug cleaning, or $129 with air duct cleaning. Booked by itself, the $200 visit minimum applies. Bundles can't be combined.</p></div></div>
             <label class="dryer-option">
               <input type="checkbox" id="dryer-toggle">
-              Include dryer vent cleaning <span>$179 standalone · $129 with air ducts</span>
+              Include dryer vent cleaning <span>$179 · $129 with air ducts</span>
             </label>
           </div>
         </div>
@@ -112,6 +119,7 @@
           </div>
           <button type="button" class="copy-estimate" id="copy-estimate">COPY MY ESTIMATE</button>
           <button type="button" class="reset-estimate" id="reset-estimate">Clear selections</button>
+          <p class="fineprint">Questions? Call or text <a href="tel:4252800022" style="text-decoration:underline">425.280.0022</a>.</p>
           <p class="copy-status" id="copy-status" role="status"></p>
           <textarea class="copy-fallback" id="copy-fallback" readonly hidden aria-label="Select and copy your estimate"></textarea>
         </aside>
@@ -140,7 +148,7 @@
       <div class="footer-name">CLEAN &amp; GREEN</div>
       <div class="footer-sub">Carpet &amp; Home Services</div>
       <p>Thoughtful home cleaning for the greater Seattle area.</p>
-      <a class="link" href="meet-your-technician.html">Meet the family behind Clean &amp; Green</a>
+      <a class="link" href="/meet-your-technician">Meet the family behind Clean &amp; Green</a>
     </div>
     <div class="footer-col">
       <div class="footer-label">SERVICES</div>
@@ -156,13 +164,20 @@
       <div class="footer-label">TEXT OR CALL</div>
       <a class="tel" href="tel:4252800022">425.280.0022</a>
     </div>
+    <div class="footer-col">
+      <div class="footer-label">FIND US</div>
+      <a href="https://share.google/79IeCFcH2aa2ygb56">Google reviews</a>
+      <a href="https://www.instagram.com/cleanergreenerseattle/">Instagram</a>
+      <a href="https://www.facebook.com/people/Clean-Green-Carpet-Cleaning/100093453091619/">Facebook</a>
+      <a href="https://www.yelp.com/biz/clean-and-green-carpet-cleaning-lake-stevens">Yelp</a>
+    </div>
   </div>
   <div class="footer-bottom"><span>© <span id="year">2026</span> Clean &amp; Green Carpet Cleaning</span><span>MADE FOR FRESH STARTS ★</span></div>
 </footer>
 
 <a class="mobile-bar" href="#estimate" aria-label="Jump to your estimate"><span>Your estimate</span><strong id="mobile-total">$0.00</strong><span>View ↓</span></a>
 
-<script src="main.js?v=20261204b"></script>
-<script src="pricing.js?v=20261204b"></script>
+<script src="main.js?v=20261222a"></script>
+<script src="pricing.js?v=20261222a"></script>
 </body>
 </html>

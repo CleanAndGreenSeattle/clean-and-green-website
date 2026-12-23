@@ -11,19 +11,22 @@ Plain HTML, CSS and JavaScript. No build step, no frameworks. Upload the folder 
 - `js/pricing.js` calculator. **All prices are in the CATALOG block at the top.**
 - `assets/` photos
 
-Fonts load from Google Fonts (Anton, Russo One, Kaushan Script, DM Sans).
+Fonts are self-hosted in `fonts/` (Anton, Russo One, Kaushan Script, DM Sans; all SIL Open Font License).
+
+Photos: resized WebP copies live in `img/`; the root `.jpg` files are the fallback and share-preview versions.
+
+The Google rating (5.0 / 170 reviews) is typed into the pages. Search for `class="rating"` and "170 reviews" to update it.
 
 ## Business rules built in
 - Taxes and fees are included in all pricing.
-- $200 carpet minimum (adds a "minimum adjustment" line).
+- $200 minimum per visit, all services (adds a "minimum adjustment" line).
 - Air duct: Small up to 1,500 sq ft $449, Medium 1,501-2,500 $549, Large 2,501-3,500 $699, over 3,500 custom in-home quote.
-- Dryer vent: $179 alone, $129 with air duct cleaning.
-- Only ONE bundle applies at a time, whichever saves more: 15% off carpet + duct, or $50 off dryer vent.
+- Dryer vent: $179 with any service except air ducts, $129 with air duct cleaning. Booked by itself, the $200 visit minimum applies.
+- Only ONE discount applies per visit, whichever saves more: $100 off carpet ($200+) + duct, $50 off dryer vent with ducts, or 3 rooms + hallway for $249.
 
 ## Please confirm before launch
 1. (Confirmed by owner) Phone number `425.280.0022` (appears in header, CTA and footers; `tel:4252800022`). It was read from the truck decal.
 2. Jobber booking link is correct (search for `clienthub.getjobber.com`).
-3. (Confirmed by owner) The 15% bundle is calculated on carpet (including the $200 minimum if it applies) plus the duct price. Adjust in `pricing.js` if it should apply differently.
 4. Elfsight Google Reviews snippet is in `index.html` (`#reviews`). It only renders on the live domain.
 5. Add real meta/OG images and favicon as desired.
 
